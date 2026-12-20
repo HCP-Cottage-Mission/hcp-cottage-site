@@ -20,6 +20,33 @@ import kit2 from './pics/cottage_gal_15.jpg';
 import kit3 from './pics/cottage_gal_31.jpg';
 import amenities1 from './pics/cottage_gal_37.jpg';
 import gate_night from './pics/cottage_gate_lock_night.jpg';
+import gal12 from './pics/cottage_gal_12.jpg';
+import gal13 from './pics/cottage_gal_13.jpg';
+import gal16 from './pics/cottage_gal_16.jpg';
+import gal17 from './pics/cottage_gal_17.jpg';
+import gal19 from './pics/cottage_gal_19.jpg';
+import gal20 from './pics/cottage_gal_20.jpg';
+import gal21 from './pics/cottage_gal_21.jpg';
+import gal22 from './pics/cottage_gal_22.jpg';
+import gal24 from './pics/cottage_gal_24.jpg';
+import gal25 from './pics/cottage_gal_25.jpg';
+import gal26 from './pics/cottage_gal_26.jpg';
+import gal27 from './pics/cottage_gal_27.jpg';
+import gal28 from './pics/cottage_gal_28.jpg';
+import gal29 from './pics/cottage_gal_29.jpg';
+import gal30 from './pics/cottage_gal_30.jpg';
+import gal32 from './pics/cottage_gal_32.jpg';
+import gal33 from './pics/cottage_gal_33.jpg';
+import gal34 from './pics/cottage_gal_34.jpg';
+import gal35 from './pics/cottage_gal_35.jpg';
+import gal36 from './pics/cottage_gal_36.jpg';
+import gal38 from './pics/cottage_gal_38.jpg';
+import gal39 from './pics/cottage_gal_39.jpg';
+import gal40 from './pics/cottage_gal_40.jpg';
+import walkFlowers from './pics/cottage_walkway_flowers.jpg';
+import walkNight1 from './pics/cottage_walkway_night_1.jpg';
+import walkNight2 from './pics/cottage_walkway_night_2.jpg';
+import interiorMain from './pics/cottage_interior_main.jpg';
 
 const galleryItems = [
   { src: gal5, label: 'Designer Studio' },
@@ -34,16 +61,68 @@ const galleryItems = [
   { src: gal1, label: 'Guest Laundry' } // Bathroom/Closet at the end
 ];
 
+
+const allPhotos = [
+  gal1,
+  gal2,
+  gal3,
+  gal4,
+  gal5,
+  gal6,
+  gal7,
+  gal8,
+  gal9,
+  gal10,
+  gal11,
+  gal12,
+  gal13,
+  gal14,
+  kit2,
+  gal16,
+  gal17,
+  gal18,
+  gal19,
+  gal20,
+  gal21,
+  gal22,
+  kit1,
+  gal24,
+  gal25,
+  gal26,
+  gal27,
+  gal28,
+  gal29,
+  gal30,
+  kit3,
+  gal32,
+  gal33,
+  gal34,
+  gal35,
+  gal36,
+  amenities1,
+  gal38,
+  gal39,
+  gal40,
+  gate_night,
+  interiorMain,
+  walkFlowers,
+  walkNight1,
+  walkNight2
+];
+
 function App() {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   
   const amenities = [
-    { icon: <ShieldCheck className="w-6 h-6" />, title: 'Security', desc: 'Sifely Multi-Lock Cluster Access' },
-    { icon: <Plane className="w-6 h-6" />, title: 'Proximity', desc: '5min to Hartsfield Airport' },
-    { icon: <Coffee className="w-6 h-6" />, title: 'Comfort', desc: 'Fully Screened-in Private Porch' },
-    { icon: <Utensils className="w-6 h-6" />, title: 'Dining', desc: 'Steps from Historic District Eats' },
-    { icon: <ShoppingBag className="w-6 h-6" />, title: 'Shopping', desc: 'Near Camp Creek Marketplace' },
-    { icon: <Train className="w-6 h-6" />, title: 'Metro', desc: '1 Mile from MARTA Rail Station' }
+    { icon: <Star className="w-6 h-6" />, title: 'Queen bed', desc: 'One queen bed in a furnished studio' },
+    { icon: <Heart className="w-6 h-6" />, title: 'Private bath', desc: 'One private bath' },
+    { icon: <Utensils className="w-6 h-6" />, title: 'Full kitchen', desc: 'A full kitchen for longer stays' },
+    { icon: <Coffee className="w-6 h-6" />, title: 'Washer/dryer', desc: 'In-unit washer/dryer combo' },
+    { icon: <Star className="w-6 h-6" />, title: 'Wi-Fi', desc: 'Wi-Fi included' },
+    { icon: <Coffee className="w-6 h-6" />, title: 'Climate', desc: 'Heating and air conditioning' },
+    { icon: <Coffee className="w-6 h-6" />, title: 'Porch', desc: 'Screened furnished porch' },
+    { icon: <ShieldCheck className="w-6 h-6" />, title: 'Entry', desc: 'Gated entry with smart-lock keypad' },
+    { icon: <MapPin className="w-6 h-6" />, title: 'Parking', desc: 'Street parking for up to 2 vehicles' }
   ];
 
   const dining = [
@@ -89,9 +168,9 @@ function App() {
              <span className="text-xs font-bold uppercase tracking-[0.4em] text-[#8b5e34]">Masterpiece in the Historic District</span>
              <div className="h-[1px] w-12 bg-[#8b5e34]" />
           </div>
-          <h1 className="text-6xl md:text-9xl font-serif text-white mb-8 italic">A Brilliant Retreat</h1>
-          <p className="text-xl md:text-2xl font-light text-[#fafaf9]/80 mb-12 max-w-2xl mx-auto tracking-wide">
-            Experience modern Southern charm in a meticulously designed studio cottage.
+          <h1 className="text-5xl md:text-8xl font-serif text-white mb-8 italic">Furnished Studio Cottage in Historic College Park</h1>
+          <p className="text-xl md:text-2xl font-light text-[#fafaf9]/80 mb-12 max-w-3xl mx-auto tracking-wide">
+            A private, all-inclusive studio about 5 minutes from Hartsfield-Jackson Atlanta International Airport. Available starting December 28, 2026, for stays of 30 days or more.
           </p>
           <div className="flex flex-col md:flex-row items-center justify-center gap-6">
             <a href="#booking" className="w-full md:w-auto bg-[#8b5e34] text-white px-12 py-5 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-white hover:text-[#1c1917] transition-all duration-500 shadow-2xl">
@@ -106,14 +185,13 @@ function App() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-8">
             <h2 className="text-4xl md:text-6xl font-serif leading-[1.1]">
-              A <span className="text-[#8b5e34] italic">Sanctuary</span> of <br />
-              Modern Southern Charm
+              The <span className="text-[#8b5e34] italic">Studio</span>
             </h2>
             <p className="text-[#57534e] text-lg leading-relaxed font-light">
-              Escape to our cozy studio in picturesque Historic College Park. Designed for solo travelers or couples, this retreat offers private secure entry, a lush screened-in porch, and unmatched proximity to Metro Atlanta's finest attractions.
+              HCP Cottage is a 400 sq ft furnished studio with one queen bed and one private bath, made for solo travelers or couples on longer stays. It has a full kitchen, an in-unit all-in-one washer/dryer combo, and a screened, furnished porch. Entry is through a gated entrance with a Sifely smart-lock keypad, and there's street parking for up to 2 vehicles.
             </p>
             <p className="text-sm text-[#78716c] leading-relaxed">
-              * Historic College Park offers tree-lined streets, historic homes, and a walkable vibe that feels like a hidden gem within the city.
+              Good for travel nurses, airline crews, and corporate or film stays of a month or longer.
             </p>
           </div>
           
@@ -156,14 +234,37 @@ function App() {
         </div>
       </section>
 
+
+      {/* Rates & Booking */}
+      <section id="booking" className="py-32 px-6 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <img src={gal4} alt="HCP Cottage interior" className="w-full h-72 object-cover rounded-3xl shadow-lg mb-12" />
+          <h2 className="text-4xl md:text-6xl font-serif mb-12 italic text-center">Rates &amp; Booking</h2>
+          <ul className="space-y-4 text-lg text-[#57534e] font-light">
+            <li>Available starting December 28, 2026</li>
+            <li>30-day minimum stay</li>
+            <li>$2,000/month, all-inclusive with utilities and Wi-Fi</li>
+            <li>$2,000 refundable deposit</li>
+            <li>$250 cleaning fee</li>
+            <li>$75 application fee</li>
+            <li>Housekeeping available for $150 per visit</li>
+            <li>Maximum 2 guests. No pets. No smoking.</li>
+          </ul>
+          <p className="mt-12 text-lg text-[#1c1917]">
+            To ask about dates, call or text <a className="text-[#8b5e34] underline" href="tel:+16787532688">+1 (678) 753-2688</a> or email <a className="text-[#8b5e34] underline" href="mailto:info@hcpcottage.com">info@hcpcottage.com</a>.
+          </p>
+        </div>
+      </section>
+
       {/* Location & Dining */}
       <section id="location" className="py-32 px-6 bg-[#1c1917] text-[#fafaf9]">
         <div className="max-w-7xl mx-auto">
           <div className="mb-24 text-center max-w-3xl mx-auto">
             <h2 className="text-4xl md:text-6xl font-serif mb-8 italic">The Neighborhood</h2>
             <p className="text-[#a8a29e] font-light leading-relaxed">
-              Nestled in the heart of Atlanta's historic charm. From high-end dining to direct airport access, your gateway to the city starts here.
+              HCP Cottage is in Historic College Park, a neighborhood of tree-lined streets and historic homes. Hartsfield-Jackson Atlanta International Airport is about 5 minutes away. The College Park MARTA station is less than 1 mile away, and Eden Fresh and the East Point MARTA station are within walking distance. A bus stop is a few blocks away.
             </p>
+            <img src={walkFlowers} alt="Walkway at HCP Cottage" className="mt-12 w-full h-80 object-cover rounded-3xl" />
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -221,7 +322,10 @@ function App() {
 
       {/* Amenities Grid */}
       <section id="amenities" className="py-32 px-6 bg-[#fafaf9]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl md:text-6xl font-serif mb-12 italic text-center">Amenities</h2>
+          <img src={amenities1} alt="Studio amenities" className="w-full h-72 object-cover rounded-3xl shadow-lg mb-12" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {amenities.map((item, i) => (
             <div key={i} className="p-12 border border-[#e7e5e4] rounded-[2rem] hover:bg-white hover:shadow-xl transition-all duration-500">
                <div className="w-12 h-12 bg-[#8b5e34]/10 rounded-xl flex items-center justify-center text-[#8b5e34] mb-8">
@@ -231,6 +335,21 @@ function App() {
                <p className="text-[#78716c] font-light leading-relaxed">{item.desc}</p>
             </div>
           ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Full gallery */}
+      <section id="gallery" className="py-24 px-6 bg-[#fafaf9]">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl md:text-6xl font-serif mb-12 italic">Gallery</h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {allPhotos.map((src, i) => (
+              <div key={i} className="aspect-square overflow-hidden rounded-3xl shadow-lg">
+                <img src={src} alt={`HCP Cottage photo ${i + 1}`} className="w-full h-full object-cover" />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -249,7 +368,7 @@ function App() {
           
           <div className="text-right">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a8a29e] mb-2">Designed for Escape</p>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#1c1917]">© 2026 HCP Cottage • Managed by Joanne</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#1c1917]">© 2026 HCP Cottage · +1 (678) 753-2688 · info@hcpcottage.com</p>
           </div>
         </div>
       </footer>
@@ -258,3 +377,5 @@ function App() {
 }
 
 export default App;
+
+
