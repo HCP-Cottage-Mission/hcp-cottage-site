@@ -19,7 +19,6 @@ import kit1 from './pics/cottage_gal_23.jpg';
 import kit2 from './pics/cottage_gal_15.jpg';
 import kit3 from './pics/cottage_gal_31.jpg';
 import amenities1 from './pics/cottage_gal_37.jpg';
-import gate_night from './pics/cottage_gate_lock_night.jpg';
 import gal12 from './pics/cottage_gal_12.jpg';
 import gal13 from './pics/cottage_gal_13.jpg';
 import gal16 from './pics/cottage_gal_16.jpg';
@@ -43,10 +42,6 @@ import gal36 from './pics/cottage_gal_36.jpg';
 import gal38 from './pics/cottage_gal_38.jpg';
 import gal39 from './pics/cottage_gal_39.jpg';
 import gal40 from './pics/cottage_gal_40.jpg';
-import walkFlowers from './pics/cottage_walkway_flowers.jpg';
-import walkNight1 from './pics/cottage_walkway_night_1.jpg';
-import walkNight2 from './pics/cottage_walkway_night_2.jpg';
-import interiorMain from './pics/cottage_interior_main.jpg';
 
 const galleryItems = [
   { src: gal5, label: 'Designer Studio' },
@@ -102,12 +97,7 @@ const allPhotos = [
   amenities1,
   gal38,
   gal39,
-  gal40,
-  gate_night,
-  interiorMain,
-  walkFlowers,
-  walkNight1,
-  walkNight2
+  gal40
 ];
 
 function App() {
@@ -264,7 +254,7 @@ function App() {
             <p className="text-[#a8a29e] font-light leading-relaxed">
               HCP Cottage is in Historic College Park, a neighborhood of tree-lined streets and historic homes. Hartsfield-Jackson Atlanta International Airport is about 5 minutes away. The College Park MARTA station is less than 1 mile away, and Eden Fresh and the East Point MARTA station are within walking distance. A bus stop is a few blocks away.
             </p>
-            <img src={walkFlowers} alt="Walkway at HCP Cottage" className="mt-12 w-full h-80 object-cover rounded-3xl" />
+            <img src={gal25} alt="Walkway at HCP Cottage" className="mt-12 w-full h-80 object-cover rounded-3xl" />
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -304,7 +294,7 @@ function App() {
             </div>
             <div className="w-full md:w-1/2 flex flex-col items-end">
               <div className="grid grid-cols-2 gap-4 w-full">
-                <img src={gate_night} alt="Secure Entry" className="w-full h-[300px] object-cover rounded-3xl shadow-xl hover:-translate-y-2 transition-transform duration-500" />
+                <img src={gal36} alt="Secure Entry" className="w-full h-[300px] object-cover rounded-3xl shadow-xl hover:-translate-y-2 transition-transform duration-500" />
                 <img src={gal8} alt="Evening Safety" className="w-full h-[300px] object-cover rounded-3xl shadow-xl mt-12 hover:-translate-y-2 transition-transform duration-500" />
               </div>
             </div>
