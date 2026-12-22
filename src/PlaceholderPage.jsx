@@ -1,4 +1,16 @@
-function PlaceholderPage({ heading, sentence }) {
+function PlaceholderPage({ heading, sentence, paragraphs, placeholder = true }) {
+  const body = paragraphs?.length ? (
+    <div className="space-y-6">
+      {paragraphs.map((paragraph) => (
+        <p key={paragraph} className="text-lg text-[#57534e] font-light leading-relaxed">
+          {paragraph}
+        </p>
+      ))}
+    </div>
+  ) : (
+    <p className="text-lg text-[#57534e] font-light leading-relaxed">{sentence}</p>
+  )
+
   return (
     <div className="min-h-screen bg-white">
       <header className="border-b border-[#e7e5e4] bg-white">
@@ -11,14 +23,18 @@ function PlaceholderPage({ heading, sentence }) {
       </header>
 
       <main className="max-w-3xl mx-auto px-6 py-24">
-        <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#8b5e34] mb-4">
-          Placeholder — not guest-facing rules
-        </p>
+        {placeholder ? (
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#8b5e34] mb-4">
+            Placeholder — not guest-facing rules
+          </p>
+        ) : null}
         <h1 className="text-4xl md:text-6xl font-serif italic mb-8 text-[#1c1917]">{heading}</h1>
-        <p className="text-lg text-[#57534e] font-light leading-relaxed">{sentence}</p>
-        <p className="mt-8 text-sm text-[#78716c] leading-relaxed">
-          This page is a placeholder only. Approved guest wording has not been posted.
-        </p>
+        {body}
+        {placeholder ? (
+          <p className="mt-8 text-sm text-[#78716c] leading-relaxed">
+            This page is a placeholder only. Approved guest wording has not been posted.
+          </p>
+        ) : null}
       </main>
 
       <footer className="py-20 px-6 bg-white border-t border-[#e7e5e4]">
