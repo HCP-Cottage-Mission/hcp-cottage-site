@@ -36,6 +36,8 @@ import gal29 from './pics/cottage_gal_29.jpg';
 import gal30 from './pics/cottage_gal_30.jpg';
 import gal32 from './pics/cottage_gal_32.jpg';
 import gal33 from './pics/cottage_gal_33.jpg';
+import studioBed from './pics/cottage_studio_bed_sofa_tv.jpg';
+import welcomeSign from './pics/college_park_welcome_sign.jpg';
 import gal34 from './pics/cottage_gal_34.jpg';
 import gal35 from './pics/cottage_gal_35.jpg';
 import gal36 from './pics/cottage_gal_36.jpg';
@@ -97,7 +99,7 @@ const allPhotos = [
   amenities1,
   gal38,
   gal39,
-  gal40
+  gal40,
 ];
 
 function App() {
@@ -160,7 +162,7 @@ function App() {
           </div>
           <h1 className="text-5xl md:text-8xl font-serif text-white mb-8 italic">Furnished Studio Cottage in Historic College Park</h1>
           <p className="text-xl md:text-2xl font-light text-[#fafaf9]/80 mb-12 max-w-3xl mx-auto tracking-wide">
-            A private, all-inclusive studio about 5 minutes from Hartsfield-Jackson Atlanta International Airport. Available starting December 28, 2026, for stays of 30 days or more.
+            A private, all-inclusive studio about 5 minutes from Hartsfield-Jackson Atlanta International Airport. Available starting December 28, 2026, for stays of 31 days or more.
           </p>
           <div className="flex flex-col md:flex-row items-center justify-center gap-6">
             <a href="#booking" className="w-full md:w-auto bg-[#8b5e34] text-white px-12 py-5 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-white hover:text-[#1c1917] transition-all duration-500 shadow-2xl">
@@ -185,15 +187,8 @@ function App() {
             </p>
           </div>
           
-          <div className="grid grid-cols-2 gap-4 h-[600px] items-start">
-            <img src={gal5} alt="Signature Living Space" className="w-full h-full object-cover rounded-2xl shadow-lg" />
-            <div className="flex flex-col gap-4">
-              <img src={kit1} alt="Artisanal Kitchen" className="w-full h-1/2 object-cover rounded-2xl shadow-lg" />
-              <div className="grid grid-cols-2 gap-4 h-1/2">
-                <img src={kit2} alt="Kitchen Details" className="w-full h-full object-cover rounded-2xl shadow-lg" />
-                <img src={amenities1} alt="Studio Amenities" className="w-full h-full object-cover rounded-2xl shadow-lg" />
-              </div>
-            </div>
+          <div className="h-[600px]">
+            <img src={studioBed} alt="Studio interior looking across the sofa to the bed" className="w-full h-full object-cover rounded-2xl shadow-lg" />
           </div>
         </div>
       </section>
@@ -232,7 +227,7 @@ function App() {
           <h2 className="text-4xl md:text-6xl font-serif mb-12 italic text-center">Rates &amp; Booking</h2>
           <ul className="space-y-4 text-lg text-[#57534e] font-light">
             <li>Available starting December 28, 2026</li>
-            <li>30-day minimum stay</li>
+            <li>31-day minimum stay</li>
             <li>$2,000/month, all-inclusive with utilities and Wi-Fi</li>
             <li>$2,000 refundable deposit</li>
             <li>$250 cleaning fee</li>
@@ -254,7 +249,7 @@ function App() {
             <p className="text-[#a8a29e] font-light leading-relaxed">
               HCP Cottage is in Historic College Park, a neighborhood of tree-lined streets and historic homes. Hartsfield-Jackson Atlanta International Airport is about 5 minutes away. The College Park MARTA station is less than 1 mile away, and Eden Fresh and the East Point MARTA station are within walking distance. A bus stop is a few blocks away.
             </p>
-            <img src={gal25} alt="Walkway at HCP Cottage" className="mt-12 w-full h-80 object-cover rounded-3xl" />
+            <img src={welcomeSign} alt="Welcome to the City of College Park sign" className="mt-12 mx-auto w-full max-w-3xl h-auto object-contain rounded-3xl" />
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
