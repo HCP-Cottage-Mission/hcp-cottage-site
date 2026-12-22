@@ -8,6 +8,7 @@ export const HOSPITABLE_WIDGET_URL = `https://booking.hospitable.com/widget/${HO
 
 const WIDGET_FRAME_ID = 'booking-iframe';
 const WIDGET_INLINE_ID = 'hospitable-booking-widget';
+const WIDGET_WAIT_MS = 3500;
 
 function widgetNode() {
   return document.getElementById(WIDGET_FRAME_ID) || document.getElementById(WIDGET_INLINE_ID);
@@ -20,28 +21,20 @@ function applyWidgetAttributes(script) {
   script.setAttribute('data-theme', HOSPITABLE_THEME);
 }
 
-function mountHospitableWidget(host) {
-  const existingWidget = widgetNode();
-  if (existingWidget && host.contains(existingWidget)) {
-    return;
-  }
+function widgetIsMounted(host) {
+  const widget = widgetNode();
+  return Boolean(widget && host.contains(widget));
+}
 
-  existingWidget?.remove();
-
-  const existingScript = host.querySelector(`script[src="${HOSPITABLE_WIDGET_SRC}"]`);
-  if (existingScript?.dataset.hospitableMounted === 'pending') {
-    return;
-  }
-
-  existingScript?.remove();
+function injectLoaderScript(host) {
+  host.querySelectorAll(`script[src="${HOSPITABLE_WIDGET_SRC}"]`).forEach((script) => {
+    script.remove();
+  });
 
   const script = document.createElement('script');
   applyWidgetAttributes(script);
-  script.dataset.hospitableMounted = 'pending';
-  script.addEventListener('load', () => {
-    script.dataset.hospitableMounted = 'ready';
-  });
   host.appendChild(script);
+  return script;
 }
 
 function BookingWidget() {
@@ -53,22 +46,38 @@ function BookingWidget() {
       return undefined;
     }
 
-    mountHospitableWidget(host);
+    let cancelled = false;
+    let timeoutId = 0;
 
-    const observer = new MutationObserver(() => {
-      if (!widgetNode()) {
-        mountHospitableWidget(host);
+    const remountIfNeeded = () => {
+      if (cancelled || widgetIsMounted(host)) {
+        return;
       }
-    });
-    observer.observe(host, { childList: true });
+      injectLoaderScript(host);
+    };
+
+    if (!host.querySelector(`script[src="${HOSPITABLE_WIDGET_SRC}"]`)) {
+      injectLoaderScript(host);
+    }
+
+    const onReady = () => {
+      if (!cancelled && !widgetIsMounted(host)) {
+        remountIfNeeded();
+      }
+    };
+
+    window.addEventListener('hospitable:widget-loader:ready', onReady);
+    timeoutId = window.setTimeout(remountIfNeeded, WIDGET_WAIT_MS);
 
     return () => {
-      observer.disconnect();
+      cancelled = true;
+      window.clearTimeout(timeoutId);
+      window.removeEventListener('hospitable:widget-loader:ready', onReady);
     };
   }, []);
 
   return (
-    <div className="mt-12">
+    <div className="scroll-mt-28">
       <div
         ref={hostRef}
         id="hospitable-widget-host"

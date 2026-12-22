@@ -198,8 +198,9 @@ function App() {
       {/* Rates & Booking */}
       <section id="booking" className="py-32 px-6 bg-white scroll-mt-28">
         <div className="max-w-4xl mx-auto">
-          <Photo photo={photos.gal4} className="w-full h-72 object-cover rounded-3xl shadow-lg mb-12" />
           <h2 className="text-4xl md:text-6xl font-serif mb-12 italic text-center">Rates &amp; Booking</h2>
+          <BookingWidget />
+          <Photo photo={photos.gal4} className="w-full h-72 object-cover rounded-3xl shadow-lg mt-12 mb-12" />
           <ul className="space-y-4 text-lg text-[#57534e] font-light">
             <li>Available starting December 28, 2026</li>
             <li>31-day minimum stay</li>
@@ -216,7 +217,6 @@ function App() {
           <p className="mt-12 text-lg text-[#1c1917]">
             To ask about dates, call or text <a className="text-[#8b5e34] underline" href="tel:+16787532688">+1 (678) 753-2688</a> or email <a className="text-[#8b5e34] underline" href="mailto:info@hcpcottage.com">info@hcpcottage.com</a>.
           </p>
-          <BookingWidget />
         </div>
       </section>
 
