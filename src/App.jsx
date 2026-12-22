@@ -170,7 +170,7 @@ function App() {
           </div>
           <h1 className="text-5xl md:text-8xl font-serif text-white mb-8 italic">Furnished Studio Cottage in Historic College Park</h1>
           <p className="text-xl md:text-2xl font-light text-[#fafaf9]/80 mb-12 max-w-3xl mx-auto tracking-wide">
-            A private, all-inclusive studio about 5 minutes from Hartsfield-Jackson Atlanta International Airport. Available starting December 28, 2026, for stays of 30 days or more.
+            A private, all-inclusive studio about 5 minutes from Hartsfield-Jackson Atlanta International Airport. Available starting December 28, 2026, for stays of 31 days or more.
           </p>
           <div className="flex flex-col md:flex-row items-center justify-center gap-6">
             <a href="#booking" className="w-full md:w-auto bg-[#8b5e34] text-white px-12 py-5 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-white hover:text-[#1c1917] transition-all duration-500 shadow-2xl">
@@ -242,7 +242,7 @@ function App() {
           <h2 className="text-4xl md:text-6xl font-serif mb-12 italic text-center">Rates &amp; Booking</h2>
           <ul className="space-y-4 text-lg text-[#57534e] font-light">
             <li>Available starting December 28, 2026</li>
-            <li>30-day minimum stay</li>
+            <li>31-day minimum stay</li>
             <li>$2,000/month, all-inclusive with utilities and Wi-Fi</li>
             <li>$2,000 refundable deposit</li>
             <li>$250 cleaning fee</li>
