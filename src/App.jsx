@@ -1,6 +1,7 @@
 import React from 'react';
 import { Menu, X, MapPin, Star, ArrowRight, Heart, ShieldCheck, Coffee, Utensils } from 'lucide-react';
 import { photos, galleryOrder } from './photos.js';
+import BookingWidget from './BookingWidget.jsx';
 
 const galleryItems = [
   { photo: photos.gal5, label: 'Designer Studio' },
@@ -195,7 +196,7 @@ function App() {
 
 
       {/* Rates & Booking */}
-      <section id="booking" className="py-32 px-6 bg-white">
+      <section id="booking" className="py-32 px-6 bg-white scroll-mt-28">
         <div className="max-w-4xl mx-auto">
           <Photo photo={photos.gal4} className="w-full h-72 object-cover rounded-3xl shadow-lg mb-12" />
           <h2 className="text-4xl md:text-6xl font-serif mb-12 italic text-center">Rates &amp; Booking</h2>
@@ -215,6 +216,7 @@ function App() {
           <p className="mt-12 text-lg text-[#1c1917]">
             To ask about dates, call or text <a className="text-[#8b5e34] underline" href="tel:+16787532688">+1 (678) 753-2688</a> or email <a className="text-[#8b5e34] underline" href="mailto:info@hcpcottage.com">info@hcpcottage.com</a>.
           </p>
+          <BookingWidget />
         </div>
       </section>
 
