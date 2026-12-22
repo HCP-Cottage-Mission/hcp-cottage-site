@@ -295,8 +295,8 @@ function App() {
             </div>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-             {[gal14, gal3, gal7, gal8, gal9, gal18].map((img, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+             {[gal14, gal3, gal4].map((img, i) => (
                <div key={i} className="aspect-square overflow-hidden rounded-3xl shadow-lg">
                   <img src={img} alt="Exterior Perspective" className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
                </div>
@@ -309,7 +309,7 @@ function App() {
       <section id="amenities" className="py-32 px-6 bg-[#fafaf9]">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-4xl md:text-6xl font-serif mb-12 italic text-center">Amenities</h2>
-          <img src={amenities1} alt="Studio amenities" className="w-full h-72 object-cover rounded-3xl shadow-lg mb-12" />
+          <img src={gal24} alt="Studio amenities" className="w-full h-72 object-cover object-[center_45%] rounded-3xl shadow-lg mb-12" />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {amenities.map((item, i) => (
             <div key={i} className="p-12 border border-[#e7e5e4] rounded-[2rem] hover:bg-white hover:shadow-xl transition-all duration-500">
