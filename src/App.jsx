@@ -287,11 +287,8 @@ function App() {
                  ))}
                </ul>
             </div>
-            <div className="w-full md:w-1/2 flex flex-col items-end">
-              <div className="grid grid-cols-2 gap-4 w-full">
-                <img src={gal36} alt="Secure Entry" className="w-full h-[300px] object-cover rounded-3xl shadow-xl hover:-translate-y-2 transition-transform duration-500" />
-                <img src={gal8} alt="Evening Safety" className="w-full h-[300px] object-cover rounded-3xl shadow-xl mt-12 hover:-translate-y-2 transition-transform duration-500" />
-              </div>
+            <div className="w-full md:w-1/2">
+              <img src={gal8} alt="Evening Safety" className="w-full h-[420px] object-cover rounded-3xl shadow-xl" />
             </div>
           </div>
           
