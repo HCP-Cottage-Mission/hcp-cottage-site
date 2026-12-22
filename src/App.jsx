@@ -106,10 +106,19 @@ function App() {
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
           >
             {isMenuOpen ? <X /> : <Menu />}
           </button>
         </div>
+        {isMenuOpen && (
+          <div id="mobile-menu" className="md:hidden border-t border-[#e7e5e4] bg-white px-6 py-4 flex flex-col space-y-4 text-xs font-bold uppercase tracking-widest text-[#1c1917]/70">
+            <a href="#experience" className="hover:text-[#8b5e34] transition-colors" onClick={() => setIsMenuOpen(false)}>Experience</a>
+            <a href="#location" className="hover:text-[#8b5e34] transition-colors" onClick={() => setIsMenuOpen(false)}>Neighborhood</a>
+            <a href="#amenities" className="hover:text-[#8b5e34] transition-colors" onClick={() => setIsMenuOpen(false)}>Amenities</a>
+            <a href="#booking" className="text-[#8b5e34]" onClick={() => setIsMenuOpen(false)}>Book Now</a>
+          </div>
+        )}
       </nav>
 
       {/* Hero Section */}
@@ -148,7 +157,7 @@ function App() {
               HCP Cottage is a 400 sq ft furnished studio with one queen bed and one private bath, made for solo travelers or couples on longer stays. It has a full kitchen, an in-unit all-in-one washer/dryer combo, and a screened, furnished porch. Entry is through a gated entrance with a Sifely smart-lock keypad, and there's street parking for up to 2 vehicles.
             </p>
             <p className="text-sm text-[#78716c] leading-relaxed">
-              Good for travel nurses, airline crews, and corporate or film stays of a month or longer.
+              Good for travel nurses, airline crews, and corporate or film stays of 31 days or longer.
             </p>
           </div>
 
