@@ -1,5 +1,11 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "framework": "vite"
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/house-rules", "destination": "/house-rules/index.html" },
+    { "source": "/house-rules/", "destination": "/house-rules/index.html" },
+    { "source": "/checkout-rules", "destination": "/checkout-rules/index.html" },
+    { "source": "/checkout-rules/", "destination": "/checkout-rules/index.html" }
+  ]
 }

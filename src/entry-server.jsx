@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server'
-import App from './App.jsx'
+import Root from './Root.jsx'
 
-export function render() {
-  return renderToString(<App />)
+export function render(url = '/') {
+  return renderToString(<Root pathname={url} />)
 }
