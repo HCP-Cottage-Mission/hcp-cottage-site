@@ -235,6 +235,9 @@ function App() {
             <li>Housekeeping available for $150 per visit</li>
             <li>Maximum 2 guests. No pets. No smoking.</li>
           </ul>
+          <p className="mt-8 text-lg text-[#57534e] font-light italic">
+            Please note that guests must be 21 or older to rent. Thank you for understanding.
+          </p>
           <p className="mt-12 text-lg text-[#1c1917]">
             To ask about dates, call or text <a className="text-[#8b5e34] underline" href="tel:+16787532688">+1 (678) 753-2688</a> or email <a className="text-[#8b5e34] underline" href="mailto:info@hcpcottage.com">info@hcpcottage.com</a>.
           </p>
