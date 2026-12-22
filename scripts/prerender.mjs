@@ -63,9 +63,23 @@ const hiddenPages = [
   {
     path: '/checkout-rules',
     dir: 'checkout-rules',
-    title: 'Checkout Rules Placeholder | HCP Cottage',
-    description: 'Placeholder page. Checkout rules will be posted here.',
-    mustInclude: ['Checkout Rules', 'Checkout rules will be posted here.', 'Placeholder — not guest-facing rules']
+    title: 'Checkout Rules | HCP Cottage',
+    description: 'Checkout is at 11:00 AM. Please remove all trash and place it in the bin at the front of the main house, by the carport and front porch.',
+    mustInclude: [
+      'Checkout Rules',
+      'Checkout is at 11:00 AM. Please remove all trash and place it in the bin at the front of the main house, by the carport and front porch.',
+      'Please leave towels and linens on the floor by the kitchen sink.',
+      'Please do not lock the Schlage lock.',
+      'If you have keys, leave them on the coffee table and text a timestamped picture a few minutes before you leave.',
+      'After you move your items out of the unit, please take pictures of the space.',
+      'There are cameras on the exterior of the property.',
+    ],
+    mustExclude: [
+      'Checkout rules will be posted here.',
+      'Placeholder — not guest-facing rules',
+      'This page is a placeholder only. Approved guest wording has not been posted.',
+      'Placeholder',
+    ]
   }
 ]
 
@@ -76,8 +90,16 @@ for (const page of hiddenPages) {
       throw new Error(`Prerendered ${page.path} is missing: ${snippet}`)
     }
   }
+  for (const snippet of page.mustExclude || []) {
+    if (appHtml.includes(snippet)) {
+      throw new Error(`Prerendered ${page.path} still includes: ${snippet}`)
+    }
+  }
 
   const pageHtml = hiddenPageHtml(appHtml, page)
+  if (page.path === '/checkout-rules' && pageHtml.includes('Placeholder')) {
+    throw new Error('Checkout rules HTML must not include placeholder wording.')
+  }
   const outDir = path.join(distDir, page.dir)
   fs.mkdirSync(outDir, { recursive: true })
   fs.writeFileSync(path.join(outDir, 'index.html'), pageHtml)
