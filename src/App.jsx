@@ -1,110 +1,38 @@
 import React from 'react';
-import { Menu, X, MapPin, Star, Calendar, ArrowRight, Instagram, Heart, ShieldCheck, Plane, Train, Coffee, Utensils, ShoppingBag, Lock } from 'lucide-react';
-
-// Property Gallery Batch
-import gal1 from './pics/cottage_gal_1.jpg';
-import gal2 from './pics/cottage_gal_2.jpg';
-import gal3 from './pics/cottage_gal_3.jpg';
-import gal4 from './pics/cottage_gal_4.jpg';
-import gal5 from './pics/cottage_gal_5.jpg';
-import gal6 from './pics/cottage_gal_6.jpg';
-import gal7 from './pics/cottage_gal_7.jpg';
-import gal8 from './pics/cottage_gal_8.jpg';
-import gal9 from './pics/cottage_gal_9.jpg';
-import gal10 from './pics/cottage_gal_10.jpg';
-import gal11 from './pics/cottage_gal_11.jpg';
-import gal14 from './pics/cottage_gal_14.jpg';
-import gal18 from './pics/cottage_gal_18.jpg';
-import kit1 from './pics/cottage_gal_23.jpg';
-import kit2 from './pics/cottage_gal_15.jpg';
-import kit3 from './pics/cottage_gal_31.jpg';
-import amenities1 from './pics/cottage_gal_37.jpg';
-import gal12 from './pics/cottage_gal_12.jpg';
-import gal13 from './pics/cottage_gal_13.jpg';
-import gal16 from './pics/cottage_gal_16.jpg';
-import gal17 from './pics/cottage_gal_17.jpg';
-import gal19 from './pics/cottage_gal_19.jpg';
-import gal20 from './pics/cottage_gal_20.jpg';
-import gal21 from './pics/cottage_gal_21.jpg';
-import gal22 from './pics/cottage_gal_22.jpg';
-import gal24 from './pics/cottage_gal_24.jpg';
-import gal25 from './pics/cottage_gal_25.jpg';
-import gal26 from './pics/cottage_gal_26.jpg';
-import gal27 from './pics/cottage_gal_27.jpg';
-import gal28 from './pics/cottage_gal_28.jpg';
-import gal29 from './pics/cottage_gal_29.jpg';
-import gal30 from './pics/cottage_gal_30.jpg';
-import gal32 from './pics/cottage_gal_32.jpg';
-import gal33 from './pics/cottage_gal_33.jpg';
-import studioBed from './pics/cottage_studio_bed_sofa_tv.jpg';
-import welcomeSign from './pics/college_park_welcome_sign.jpg';
-import gal34 from './pics/cottage_gal_34.jpg';
-import gal35 from './pics/cottage_gal_35.jpg';
-import gal36 from './pics/cottage_gal_36.jpg';
-import gal38 from './pics/cottage_gal_38.jpg';
-import gal39 from './pics/cottage_gal_39.jpg';
-import gal40 from './pics/cottage_gal_40.jpg';
+import { Menu, X, MapPin, Star, ArrowRight, Heart, ShieldCheck, Coffee, Utensils } from 'lucide-react';
+import { photos, galleryOrder } from './photos.js';
 
 const galleryItems = [
-  { src: gal5, label: 'Designer Studio' },
-  { src: gal2, label: 'Artisanal Barware' },
-  { src: gal18, label: 'Private Porch' },
-  { src: gal14, label: 'Secure Gateway' },
-  { src: gal9, label: 'Screened Retreat' },
-  { src: gal7, label: 'Porch Dining' },
-  { src: gal8, label: 'Evening Glow' },
-  { src: gal11, label: 'Starlight Path' },
-  { src: gal4, label: 'Quiet Corner' },
-  { src: gal1, label: 'Guest Laundry' } // Bathroom/Closet at the end
+  { photo: photos.gal5, label: 'Designer Studio' },
+  { photo: photos.gal2, label: 'Artisanal Barware' },
+  { photo: photos.gal18, label: 'Private Porch' },
+  { photo: photos.gal14, label: 'Secure Gateway' },
+  { photo: photos.gal9, label: 'Screened Retreat' },
+  { photo: photos.gal7, label: 'Porch Dining' },
+  { photo: photos.gal8, label: 'Evening Glow' },
+  { photo: photos.gal11, label: 'Starlight Path' },
+  { photo: photos.gal4, label: 'Quiet Corner' },
+  { photo: photos.gal1, label: 'Guest Laundry' }
 ];
 
-
-const allPhotos = [
-  gal1,
-  gal2,
-  gal3,
-  gal4,
-  gal5,
-  gal6,
-  gal7,
-  gal8,
-  gal9,
-  gal10,
-  gal11,
-  gal12,
-  gal13,
-  gal14,
-  kit2,
-  gal16,
-  gal17,
-  gal18,
-  gal19,
-  gal20,
-  gal21,
-  gal22,
-  kit1,
-  gal24,
-  gal25,
-  gal26,
-  gal27,
-  gal28,
-  gal29,
-  gal30,
-  kit3,
-  gal32,
-  gal33,
-  gal34,
-  gal35,
-  gal36,
-  amenities1,
-  gal38,
-  gal39,
-  gal40,
-];
+function Photo({ photo, alt, className, thumb = false, priority = false }) {
+  return (
+    <img
+      src={thumb ? photo.thumb : photo.src}
+      alt={alt ?? photo.alt}
+      width={thumb ? photo.thumbWidth : photo.width}
+      height={thumb ? photo.thumbHeight : photo.height}
+      className={className}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchPriority={priority ? 'high' : undefined}
+    />
+  );
+}
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
-  
+
   const amenities = [
     { icon: <Star className="w-6 h-6" />, title: 'Queen bed', desc: 'One queen bed in a furnished studio' },
     { icon: <Heart className="w-6 h-6" />, title: 'Private bath', desc: 'One private bath' },
@@ -124,6 +52,37 @@ function App() {
     { name: 'Don Chon', type: 'Mexican', note: 'Authentic local favorite nearby' }
   ];
 
+  const faqs = [
+    {
+      q: 'Who is HCP Cottage for?',
+      a: 'Travel nurses, airline crews, and corporate or film stays of 31 days or longer. Maximum 2 guests. No pets, no smoking.'
+    },
+    {
+      q: 'What is included in the monthly rate?',
+      a: '$2,000/month covers the furnished studio, utilities, and Wi-Fi. Other costs: $2,000 refundable deposit, $250 cleaning fee, $75 application fee. Housekeeping is available for $150 per visit.'
+    },
+    {
+      q: 'How close is the airport?',
+      a: "Hartsfield-Jackson Atlanta International Airport is about 5 minutes away. The College Park MARTA station is less than 1 mile away."
+    },
+    {
+      q: 'What amenities are included?',
+      a: 'A 400 sq ft furnished studio with 1 queen bed, 1 private bath, a full kitchen, an in-unit washer/dryer combo, a screened furnished porch, gated entry with a smart-lock keypad, and street parking for up to 2 vehicles.'
+    },
+    {
+      q: 'When is it available?',
+      a: 'Starting December 28, 2026, for stays of 31 days or more. Guests must be 21 or older.'
+    },
+    {
+      q: 'How do I ask about dates?',
+      a: (
+        <>
+          Call or text <a className="text-[#8b5e34] underline" href="tel:+16787532688">+1 (678) 753-2688</a> or email <a className="text-[#8b5e34] underline" href="mailto:info@hcpcottage.com">info@hcpcottage.com</a>.
+        </>
+      )
+    }
+  ];
+
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation */}
@@ -133,27 +92,42 @@ function App() {
             <span className="text-2xl font-serif font-bold text-[#8b5e34]">HCP</span>
             <span className="text-2xl font-serif font-light tracking-[0.2em] uppercase">Cottage</span>
           </div>
-          
+
           <div className="hidden md:flex space-x-8 text-xs font-bold uppercase tracking-widest text-[#1c1917]/70">
             <a href="#experience" className="hover:text-[#8b5e34] transition-colors">Experience</a>
             <a href="#location" className="hover:text-[#8b5e34] transition-colors">Neighborhood</a>
             <a href="#amenities" className="hover:text-[#8b5e34] transition-colors">Amenities</a>
             <a href="#booking" className="text-[#8b5e34]">Book Now</a>
           </div>
-          
-          <button className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+
+          <button
+            type="button"
+            className="md:hidden"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+          >
             {isMenuOpen ? <X /> : <Menu />}
           </button>
         </div>
+        {isMenuOpen && (
+          <div id="mobile-menu" className="md:hidden border-t border-[#e7e5e4] bg-white px-6 py-4 flex flex-col space-y-4 text-xs font-bold uppercase tracking-widest text-[#1c1917]/70">
+            <a href="#experience" className="hover:text-[#8b5e34] transition-colors" onClick={() => setIsMenuOpen(false)}>Experience</a>
+            <a href="#location" className="hover:text-[#8b5e34] transition-colors" onClick={() => setIsMenuOpen(false)}>Neighborhood</a>
+            <a href="#amenities" className="hover:text-[#8b5e34] transition-colors" onClick={() => setIsMenuOpen(false)}>Amenities</a>
+            <a href="#booking" className="text-[#8b5e34]" onClick={() => setIsMenuOpen(false)}>Book Now</a>
+          </div>
+        )}
       </nav>
 
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center bg-[#1c1917] overflow-hidden">
         <div className="absolute inset-0 opacity-40">
-           <img src={gal5} alt="Luxury Studio Interior" className="w-full h-full object-cover" />
+           <Photo photo={photos.gal5} alt="Open kitchen cabinet with wine glasses, tumblers, and a blender below" className="w-full h-full object-cover" priority />
            <div className="absolute inset-0 hero-overlay" />
         </div>
-        
+
         <div className="relative z-10 text-center px-6">
           <div className="mb-8 flex items-center justify-center space-x-4">
              <div className="h-[1px] w-12 bg-[#8b5e34]" />
@@ -183,12 +157,12 @@ function App() {
               HCP Cottage is a 400 sq ft furnished studio with one queen bed and one private bath, made for solo travelers or couples on longer stays. It has a full kitchen, an in-unit all-in-one washer/dryer combo, and a screened, furnished porch. Entry is through a gated entrance with a Sifely smart-lock keypad, and there's street parking for up to 2 vehicles.
             </p>
             <p className="text-sm text-[#78716c] leading-relaxed">
-              Good for travel nurses, airline crews, and corporate or film stays of a month or longer.
+              Good for travel nurses, airline crews, and corporate or film stays of 31 days or longer.
             </p>
           </div>
-          
+
           <div className="h-[600px]">
-            <img src={studioBed} alt="Studio interior looking across the sofa to the bed" className="w-full h-full object-cover rounded-2xl shadow-lg" />
+            <Photo photo={photos.studioBed} className="w-full h-full object-cover rounded-2xl shadow-lg" />
           </div>
         </div>
       </section>
@@ -208,7 +182,7 @@ function App() {
           <div className="flex space-x-4 px-4 overflow-x-auto no-scrollbar">
             {galleryItems.map((item, i) => (
               <div key={i} className="min-w-[400px] h-[500px] relative group overflow-hidden rounded-[2rem]">
-                <img src={item.src} alt={item.label} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                <Photo photo={item.photo} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-12">
                    <p className="text-white text-xs font-bold uppercase tracking-widest mb-2">{item.label}</p>
                    <p className="text-[#8b5e34] text-sm font-serif italic">The HCP Collection</p>
@@ -223,7 +197,7 @@ function App() {
       {/* Rates & Booking */}
       <section id="booking" className="py-32 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
-          <img src={gal4} alt="HCP Cottage interior" className="w-full h-72 object-cover rounded-3xl shadow-lg mb-12" />
+          <Photo photo={photos.gal4} className="w-full h-72 object-cover rounded-3xl shadow-lg mb-12" />
           <h2 className="text-4xl md:text-6xl font-serif mb-12 italic text-center">Rates &amp; Booking</h2>
           <ul className="space-y-4 text-lg text-[#57534e] font-light">
             <li>Available starting December 28, 2026</li>
@@ -252,9 +226,9 @@ function App() {
             <p className="text-[#a8a29e] font-light leading-relaxed">
               HCP Cottage is in Historic College Park, a neighborhood of tree-lined streets and historic homes. Hartsfield-Jackson Atlanta International Airport is about 5 minutes away. The College Park MARTA station is less than 1 mile away, and Eden Fresh and the East Point MARTA station are within walking distance. A bus stop is a few blocks away.
             </p>
-            <img src={welcomeSign} alt="Welcome to the City of College Park sign" className="mt-12 mx-auto w-full max-w-3xl h-auto object-contain rounded-3xl" />
+            <Photo photo={photos.welcomeSign} className="mt-12 mx-auto w-full max-w-3xl h-auto object-contain rounded-3xl" />
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {dining.map((item, i) => (
               <div key={i} className="p-8 border border-[#44403c] rounded-3xl hover:border-[#8b5e34] transition-all group">
@@ -291,14 +265,14 @@ function App() {
                </ul>
             </div>
             <div className="w-full md:w-1/2">
-              <img src={gal8} alt="Evening Safety" className="w-full h-[420px] object-cover rounded-3xl shadow-xl" />
+              <Photo photo={photos.gal8} className="w-full h-[420px] object-cover rounded-3xl shadow-xl" />
             </div>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-             {[gal14, gal3, gal4].map((img, i) => (
+             {[photos.gal14, photos.gal3, photos.gal4].map((photo, i) => (
                <div key={i} className="aspect-square overflow-hidden rounded-3xl shadow-lg">
-                  <img src={img} alt="Exterior Perspective" className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+                  <Photo photo={photo} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
                </div>
              ))}
           </div>
@@ -309,7 +283,7 @@ function App() {
       <section id="amenities" className="py-32 px-6 bg-[#fafaf9]">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-4xl md:text-6xl font-serif mb-12 italic text-center">Amenities</h2>
-          <img src={gal24} alt="Studio amenities" className="w-full h-72 object-cover object-[center_45%] rounded-3xl shadow-lg mb-12" />
+          <Photo photo={photos.gal24} className="w-full h-72 object-cover object-[center_45%] rounded-3xl shadow-lg mb-12" />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {amenities.map((item, i) => (
             <div key={i} className="p-12 border border-[#e7e5e4] rounded-[2rem] hover:bg-white hover:shadow-xl transition-all duration-500">
@@ -324,14 +298,29 @@ function App() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section id="faq" className="py-32 px-6 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-4xl md:text-6xl font-serif mb-12 italic text-center">FAQ</h2>
+          <div className="space-y-10">
+            {faqs.map((item) => (
+              <div key={item.q}>
+                <h3 className="text-2xl font-serif mb-3 italic text-[#1c1917]">{item.q}</h3>
+                <p className="text-lg text-[#57534e] font-light leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Full gallery */}
       <section id="gallery" className="py-24 px-6 bg-[#fafaf9]">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-4xl md:text-6xl font-serif mb-12 italic">Gallery</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {allPhotos.map((src, i) => (
-              <div key={i} className="aspect-square overflow-hidden rounded-3xl shadow-lg">
-                <img src={src} alt={`HCP Cottage photo ${i + 1}`} className="w-full h-full object-cover" />
+            {galleryOrder.map((photo) => (
+              <div key={photo.alt} className="aspect-square overflow-hidden rounded-3xl shadow-lg">
+                <Photo photo={photo} thumb className="w-full h-full object-cover" />
               </div>
             ))}
           </div>
@@ -345,12 +334,7 @@ function App() {
             <span className="text-2xl font-serif font-bold text-[#8b5e34]">HCP</span>
             <span className="text-2xl font-serif font-light tracking-[0.2em] uppercase">Cottage</span>
           </div>
-          
-          <div className="flex space-x-12">
-            <a href="#" className="text-gray-400 hover:text-[#8b5e34] transition-colors"><Instagram className="w-6 h-6" /></a>
-            <a href="#" className="text-gray-400 hover:text-[#8b5e34] transition-colors"><Heart className="w-6 h-6" /></a>
-          </div>
-          
+
           <div className="text-right">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a8a29e] mb-2">Designed for Escape</p>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#1c1917]">© 2026 HCP Cottage · +1 (678) 753-2688 · info@hcpcottage.com</p>
@@ -362,5 +346,3 @@ function App() {
 }
 
 export default App;
-
-
