@@ -62,8 +62,6 @@ import gal31 from './pics/webp/cottage_gal_31.webp';
 import gal31Thumb from './pics/webp/thumbs/cottage_gal_31.webp';
 import gal32 from './pics/webp/cottage_gal_32.webp';
 import gal32Thumb from './pics/webp/thumbs/cottage_gal_32.webp';
-import gal33 from './pics/webp/cottage_gal_33.webp';
-import gal33Thumb from './pics/webp/thumbs/cottage_gal_33.webp';
 import gal34 from './pics/webp/cottage_gal_34.webp';
 import gal34Thumb from './pics/webp/thumbs/cottage_gal_34.webp';
 import gal35 from './pics/webp/cottage_gal_35.webp';
@@ -372,15 +370,6 @@ export const photos = {
     thumbHeight: 640,
     alt: 'Nighttime concrete walkway with landscape lighting along the cottage',
   },
-  gal33: {
-    src: gal33,
-    thumb: gal33Thumb,
-    width: 768,
-    height: 1024,
-    thumbWidth: 480,
-    thumbHeight: 640,
-    alt: 'Furnished studio living area with dining table, wall-mounted TV, and sofa',
-  },
   gal34: {
     src: gal34,
     thumb: gal34Thumb,
@@ -497,7 +486,6 @@ export const galleryOrder = [
   photos.gal30,
   photos.gal31,
   photos.gal32,
-  photos.gal33,
   photos.gal34,
   photos.gal35,
   photos.gal36,
