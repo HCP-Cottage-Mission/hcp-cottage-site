@@ -48,6 +48,17 @@ const homepageHtml = render('/')
 if (!homepageHtml || !homepageHtml.includes('Furnished Studio Cottage in Historic College Park')) {
   throw new Error('Prerendered HTML is missing the homepage content.')
 }
+if (!homepageHtml.includes('id="booking"')) {
+  throw new Error('Prerendered HTML is missing the #booking section.')
+}
+if (
+  !homepageHtml.includes('src="https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js"') ||
+  !homepageHtml.includes('data-site-uuid="a3862040-ce47-41ab-a73f-cf0e553e3335"') ||
+  !homepageHtml.includes('data-property-id="2586926"') ||
+  !homepageHtml.includes('data-theme="multi"')
+) {
+  throw new Error('Prerendered HTML is missing the Hospitable booking widget script.')
+}
 
 const html = injectRoot(template, homepageHtml)
 fs.writeFileSync(templatePath, html)
