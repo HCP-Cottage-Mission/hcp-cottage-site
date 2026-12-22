@@ -12,7 +12,7 @@ THUMBS = OUT / "thumbs"
 PUBLIC = ROOT / "public"
 
 USED = [
-    *[f"cottage_gal_{i}.jpg" for i in range(1, 41)],
+    *[f"cottage_gal_{i}.jpg" for i in range(1, 41) if i != 33],
     "cottage_studio_bed_sofa_tv.jpg",
     "college_park_welcome_sign.jpg",
 ]
