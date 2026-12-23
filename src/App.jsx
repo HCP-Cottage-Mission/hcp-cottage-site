@@ -41,7 +41,7 @@ function App() {
     { icon: <Coffee className="w-6 h-6" />, title: 'Washer/dryer', desc: 'In-unit washer/dryer combo' },
     { icon: <Star className="w-6 h-6" />, title: 'Wi-Fi', desc: 'Wi-Fi included' },
     { icon: <Coffee className="w-6 h-6" />, title: 'Climate', desc: 'Heating and air conditioning' },
-    { icon: <Coffee className="w-6 h-6" />, title: 'Porch', desc: 'Screened furnished porch' },
+    { icon: <Coffee className="w-6 h-6" />, title: 'Porch', desc: '180 sq ft screened furnished porch' },
     { icon: <ShieldCheck className="w-6 h-6" />, title: 'Entry', desc: 'Gated entry with smart-lock keypad' },
     { icon: <MapPin className="w-6 h-6" />, title: 'Parking', desc: 'Street parking for up to 2 vehicles' }
   ];
@@ -68,7 +68,7 @@ function App() {
     },
     {
       q: 'What amenities are included?',
-      a: 'A 400 sq ft furnished studio with 1 queen bed, 1 private bath, a full kitchen, an in-unit washer/dryer combo, a screened furnished porch, gated entry with a smart-lock keypad, and street parking for up to 2 vehicles.'
+      a: 'A 432 sq ft furnished studio with 1 queen bed, 1 private bath, a full kitchen, an in-unit washer/dryer combo, a separate 180 sq ft screened furnished porch, gated entry with a smart-lock keypad, and street parking for up to 2 vehicles.'
     },
     {
       q: 'When is it available?',
@@ -155,7 +155,7 @@ function App() {
               The <span className="text-[#8b5e34] italic">Studio</span>
             </h2>
             <p className="text-[#57534e] text-lg leading-relaxed font-light">
-              HCP Cottage is a 400 sq ft furnished studio with one queen bed and one private bath, made for solo travelers or couples on longer stays. It has a full kitchen, an in-unit all-in-one washer/dryer combo, and a screened, furnished porch. Entry is through a gated entrance with a Sifely smart-lock keypad, and there's street parking for up to 2 vehicles.
+              HCP Cottage is a 432 sq ft furnished studio with one queen bed and one private bath, made for solo travelers or couples on longer stays. It has a full kitchen, an in-unit all-in-one washer/dryer combo, and a separate 180 sq ft screened, furnished porch. Entry is through a gated entrance with a Sifely smart-lock keypad, and there's street parking for up to 2 vehicles.
             </p>
             <p className="text-sm text-[#78716c] leading-relaxed">
               Good for travel nurses, airline crews, and corporate or film stays of 31 days or longer.
