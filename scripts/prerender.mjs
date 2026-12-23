@@ -58,6 +58,13 @@ if (
   throw new Error('Prerendered HTML is missing the availability calendar.')
 }
 if (
+  !homepageHtml.includes('id="request-dates"') ||
+  !homepageHtml.includes('Request Dates') ||
+  !homepageHtml.includes('No payment required now.')
+) {
+  throw new Error('Prerendered HTML is missing the Request Dates form.')
+}
+if (
   homepageHtml.includes('cdn.hsptb.com') ||
   homepageHtml.includes('booking.hospitable.com') ||
   homepageHtml.includes('direct-booking-widget')

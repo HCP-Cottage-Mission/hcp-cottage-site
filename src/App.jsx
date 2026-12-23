@@ -197,7 +197,7 @@ function App() {
 
       {/* Rates & Booking */}
       <section id="booking" className="py-32 px-6 bg-white scroll-mt-28">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl md:text-6xl font-serif mb-12 italic text-center">Rates &amp; Booking</h2>
           <AvailabilityCalendar />
           <Photo photo={photos.gal4} className="w-full h-72 object-cover rounded-3xl shadow-lg mt-12 mb-12" />

@@ -1,5 +1,6 @@
 import React from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import RequestDatesForm from './RequestDatesForm.jsx';
 
 const AVAILABLE_FROM = '2026-12-28';
 const DEFAULT_MIN_NIGHTS = 31;
@@ -196,6 +197,28 @@ function AvailabilityCalendar() {
     setRangeNote('');
   };
 
+  const handleFormDatesChange = (nextMoveIn, nextMoveOut) => {
+    setRangeNote('');
+    if (!nextMoveIn) {
+      setCheckIn(null);
+      setCheckOut(null);
+      return;
+    }
+    if (!canSelectCheckIn(nextMoveIn) && nextMoveIn !== checkIn) {
+      return;
+    }
+    setCheckIn(nextMoveIn);
+    if (
+      nextMoveOut &&
+      nextMoveOut >= addDays(nextMoveIn, minNights) &&
+      !rangeContainsBookedNight(nextMoveIn, nextMoveOut, bookedSet)
+    ) {
+      setCheckOut(nextMoveOut);
+      return;
+    }
+    setCheckOut(null);
+  };
+
   const handleDayClick = (isoDate) => {
     setRangeNote('');
 
@@ -257,7 +280,7 @@ function AvailabilityCalendar() {
   const canGoNext = compareMonth(viewMonth, lastMonth) < 0;
 
   return (
-    <div className="scroll-mt-28">
+    <div className="scroll-mt-28 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
       <div
         id="availability-calendar"
         className="w-full overflow-hidden rounded-3xl border border-[#e7e5e4] bg-[#fafaf9] p-5 sm:p-8"
@@ -420,6 +443,14 @@ function AvailabilityCalendar() {
           </>
         )}
       </div>
+      <RequestDatesForm
+        moveIn={checkIn || ''}
+        moveOut={checkOut || ''}
+        bookedDates={availability.bookedDates}
+        minNights={minNights}
+        availableFrom={availableFrom}
+        onDatesChange={handleFormDatesChange}
+      />
     </div>
   );
 }
