@@ -52,12 +52,17 @@ if (!homepageHtml.includes('id="booking"')) {
   throw new Error('Prerendered HTML is missing the #booking section.')
 }
 if (
-  !homepageHtml.includes('src="https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js"') ||
-  !homepageHtml.includes('data-site-uuid="a3862040-ce47-41ab-a73f-cf0e553e3335"') ||
-  !homepageHtml.includes('data-property-id="2586926"') ||
-  !homepageHtml.includes('data-theme="multi"')
+  !homepageHtml.includes('id="availability-calendar"') ||
+  !homepageHtml.includes('31-night minimum stay: select a check-in date, then use the arrow to advance to the next month to check your checkout date.')
 ) {
-  throw new Error('Prerendered HTML is missing the Hospitable booking widget script.')
+  throw new Error('Prerendered HTML is missing the availability calendar.')
+}
+if (
+  homepageHtml.includes('cdn.hsptb.com') ||
+  homepageHtml.includes('booking.hospitable.com') ||
+  homepageHtml.includes('direct-booking-widget')
+) {
+  throw new Error('Prerendered HTML still includes the Hospitable booking widget.')
 }
 
 const html = injectRoot(template, homepageHtml)
