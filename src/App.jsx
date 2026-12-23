@@ -60,7 +60,7 @@ function App() {
     },
     {
       q: 'What is included in the monthly rate?',
-      a: '$2,000/month covers the furnished studio, utilities, and Wi-Fi. Other costs: $2,000 refundable deposit, $250 cleaning fee, $75 application fee. Housekeeping is available for $150 per visit.'
+      a: '$2,000/month covers the furnished studio, utilities, and Wi-Fi. Other costs: $2,000 refundable deposit, $250 cleaning fee, and $44.99 KeyCheck tenant screening (paid directly to KeyCheck). Housekeeping is available for $150 per visit.'
     },
     {
       q: 'How close is the airport?',
@@ -207,7 +207,7 @@ function App() {
             <li>$2,000/month, all-inclusive with utilities and Wi-Fi</li>
             <li>$2,000 refundable deposit</li>
             <li>$250 cleaning fee</li>
-            <li>$75 application fee</li>
+            <li>$44.99 KeyCheck tenant screening (paid directly to KeyCheck)</li>
             <li>Housekeeping available for $150 per visit</li>
             <li>Maximum 2 guests. No pets. No smoking.</li>
           </ul>
