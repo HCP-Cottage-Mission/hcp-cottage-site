@@ -18,13 +18,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.hospitable-widget-host iframe,
-.hospitable-widget-host #hospitable-booking-widget {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-}
-
 h1, h2, h3, h4, .serif {
   font-family: 'Playfair Display', serif;
 }

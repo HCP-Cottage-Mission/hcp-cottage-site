@@ -1,7 +1,7 @@
 import React from 'react';
 import { Menu, X, MapPin, Star, ArrowRight, Heart, ShieldCheck, Coffee, Utensils } from 'lucide-react';
 import { photos, galleryOrder } from './photos.js';
-import BookingWidget from './BookingWidget.jsx';
+import AvailabilityCalendar from './AvailabilityCalendar.jsx';
 
 const galleryItems = [
   { photo: photos.gal5, label: 'Designer Studio' },
@@ -98,7 +98,7 @@ function App() {
             <a href="#experience" className="hover:text-[#8b5e34] transition-colors">Experience</a>
             <a href="#location" className="hover:text-[#8b5e34] transition-colors">Neighborhood</a>
             <a href="#amenities" className="hover:text-[#8b5e34] transition-colors">Amenities</a>
-            <a href="#booking" className="text-[#8b5e34]">Book Now</a>
+            <a href="#booking" className="text-[#8b5e34]">Availability</a>
           </div>
 
           <button
@@ -117,7 +117,7 @@ function App() {
             <a href="#experience" className="hover:text-[#8b5e34] transition-colors" onClick={() => setIsMenuOpen(false)}>Experience</a>
             <a href="#location" className="hover:text-[#8b5e34] transition-colors" onClick={() => setIsMenuOpen(false)}>Neighborhood</a>
             <a href="#amenities" className="hover:text-[#8b5e34] transition-colors" onClick={() => setIsMenuOpen(false)}>Amenities</a>
-            <a href="#booking" className="text-[#8b5e34]" onClick={() => setIsMenuOpen(false)}>Book Now</a>
+            <a href="#booking" className="text-[#8b5e34]" onClick={() => setIsMenuOpen(false)}>Availability</a>
           </div>
         )}
       </nav>
@@ -197,9 +197,9 @@ function App() {
 
       {/* Rates & Booking */}
       <section id="booking" className="py-32 px-6 bg-white scroll-mt-28">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl md:text-6xl font-serif mb-12 italic text-center">Rates &amp; Booking</h2>
-          <BookingWidget />
+          <AvailabilityCalendar />
           <Photo photo={photos.gal4} className="w-full h-72 object-cover rounded-3xl shadow-lg mt-12 mb-12" />
           <ul className="space-y-4 text-lg text-[#57534e] font-light">
             <li>Available starting December 28, 2026</li>
